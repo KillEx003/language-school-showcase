@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Language School Website – Frontend Showcase</title>
+  <meta name="description" content="A responsive language school landing page built as a frontend showcase project using HTML, Tailwind CSS, and vanilla JavaScript.">
+  <meta name="author" content="Vivek">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section {
+      scroll-margin-top: 120px;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link.active {
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background-color: #1d4ed8;
+    }
+
+    .nav-link:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.4);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- NAVBAR -->
+  <nav class="bg-white shadow-sm fixed w-full z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-blue-900">DeutschWelt</h1>
+      <div class="space-x-6 hidden md:block">
+        <a href="#about" class="nav-link hover:text-blue-700">About</a>
+        <a href="#courses" class="nav-link hover:text-blue-700">Courses</a>
+        <a href="#whyus" class="nav-link hover:text-blue-700">Why Us</a>
+        <a href="#contact" class="nav-link hover:text-blue-700">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="pt-32 pb-20 bg-gradient-to-r from-blue-900 to-blue-700 text-white">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">
+        Learn German with Confidence
+      </h2>
+      <p class="text-lg md:text-xl max-w-3xl mx-auto mb-8">
+        Professional German language training for students and professionals
+        aiming to study, work, or settle in Germany.
+      </p>
+      <a href="#contact"
+         class="bg-yellow-400 text-black px-8 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition">
+        Contact Us
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-20 fade-in">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h3 class="text-3xl font-bold mb-6 text-blue-900">About Our Institute</h3>
+        <p class="mb-4">
+          DeutschWelt Language School provides structured German language education
+          aligned with international standards.
+        </p>
+        <p>
+          Our methodology emphasizes speaking, listening, grammar,
+          and exam-oriented preparation.
+        </p>
+      </div>
+      <div class="bg-white p-8 rounded-xl shadow">
+        <ul class="space-y-4">
+          <li>✔ Experienced instructors</li>
+          <li>✔ Small batch sizes</li>
+          <li>✔ Practical learning approach</li>
+          <li>✔ Personalized guidance</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="courses" class="py-20 bg-gray-100 fade-in">
+    <div class="max-w-7xl mx-auto px-6">
+      <h3 class="text-3xl font-bold text-center mb-12 text-blue-900">Our Courses</h3>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-xl shadow transition transform hover:-translate-y-1 hover:shadow-lg">
+          <h4 class="text-xl font-semibold mb-4">A1 – Beginner</h4>
+          <p>Foundation course for absolute beginners.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow transition transform hover:-translate-y-1 hover:shadow-lg">
+          <h4 class="text-xl font-semibold mb-4">A2 – Elementary</h4>
+          <p>Strengthen grammar and communication skills.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow transition transform hover:-translate-y-1 hover:shadow-lg">
+          <h4 class="text-xl font-semibold mb-4">B1 – Intermediate</h4>
+          <p>Prepare for academic and professional use.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="whyus" class="py-20 fade-in">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h3 class="text-3xl font-bold mb-10 text-blue-900">Why Choose Us</h3>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div>
+          <h4 class="font-semibold text-lg mb-2">Proven Results</h4>
+          <p>Consistent success in language exams.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-lg mb-2">Flexible Timings</h4>
+          <p>Weekday and weekend batches available.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-lg mb-2">Affordable Fees</h4>
+          <p>High-quality training at competitive prices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-20 bg-blue-900 text-white fade-in">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h3 class="text-3xl font-bold mb-6">Get in Touch</h3>
+      <p class="mb-4">📞 Phone: +91 XXXXX XXXXX</p>
+      <p class="mb-4">✉️ Email: info@example.com</p>
+      <p class="mb-8">📍 Location: Your City, India</p>
+
+      <a href="https://wa.me/91XXXXXXXXXX"
+         class="inline-block bg-green-500 px-6 py-3 rounded-lg font-semibold hover:bg-green-400"
+         aria-label="Contact via WhatsApp">
+        WhatsApp Us
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-gray-400 py-6 text-center">
+    <p>© 2025 Language School Website – Concept Project</p>
+    <p class="text-sm mt-1 text-gray-500">
+      Built as a frontend showcase using HTML, Tailwind CSS, and JavaScript.
+    </p>
+  </footer>
+
+  <script>
+    /* Fade-in animations */
+    const fadeSections = document.querySelectorAll('.fade-in');
+
+    const fadeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    fadeSections.forEach(section => fadeObserver.observe(section));
+
+    /* Navbar scroll spy */
+    const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const spyObserver = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+
+          navLinks.forEach(link => {
+            const isActive = link.getAttribute('href') === `#${id}`;
+            link.classList.toggle('active', isActive);
+            if (isActive) {
+              link.setAttribute('aria-current', 'page');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        }
+      });
+    },
+    {
+      /*
+        This is the KEY:
+        - top 50% ignored
+        - bottom 50% ignored
+        - section activates only when it crosses the center line
+      */
+      root: null,
+      rootMargin: '-50% 0px -50% 0px',
+      threshold: 0
+    }
+  );
+
+  sections.forEach(section => spyObserver.observe(section));
+  </script>
+
+</body>
+</html>
